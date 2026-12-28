@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кадр — от сценария до аниматика</title>
+<meta name="description" content="Видоискатель с базами камер и линз, раскадровки из сценария, фотореализм с актёрами и локациями, аниматик с озвучкой и печатные варианты кадров. Windows и веб, без подписки.">
+<style>
+  :root {
+    --bg:#101418; --surface:#1A2026; --surface2:#232C36; --border:#2E3947;
+    --text:#F2F5F7; --muted:#98A2B3; --accent:#F5B33C; --accent-press:#D9921F; --on-accent:#20150A;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:Inter,"Segoe UI",system-ui,sans-serif; line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 24px; }
+  header { border-bottom:1px solid var(--border); padding:16px 0; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; letter-spacing:.04em; }
+  .mark { width:26px; height:26px; border:2px solid var(--accent); border-radius:6px; position:relative; }
+  .mark::after { content:""; position:absolute; left:2px; top:2px; width:14px; height:2px; background:var(--accent); transform:rotate(-45deg); transform-origin:left center; }
+  .mark::before { content:""; position:absolute; right:3px; bottom:3px; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+  .hero { padding:72px 0 56px; text-align:center; }
+  .hero h1 { font-size:44px; line-height:1.15; font-weight:800; }
+  .hero p { color:var(--muted); font-size:19px; max-width:640px; margin:18px auto 30px; }
+  .cta { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 26px; border-radius:10px; font-weight:600; text-decoration:none; font-size:16px; }
+  .btn-primary { background:var(--accent); color:var(--on-accent); }
+  .btn-primary:hover { background:var(--accent-press); }
+  .btn-ghost { border:1px solid var(--border); color:var(--text); }
+  .btn-ghost:hover { border-color:var(--muted); }
+  .screen { border:1px solid var(--border); border-radius:14px; background:var(--surface); padding:36px 28px; margin:10px auto 60px; max-width:760px; }
+  .frames { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .frame { aspect-ratio:16/10; border-radius:8px; background:linear-gradient(135deg,var(--surface2),var(--surface)); border:1px solid var(--border); display:flex; align-items:flex-end; padding:10px; font-size:12px; color:var(--muted); }
+  .frame:first-child { border-color:var(--accent); }
+  section { padding:34px 0; border-top:1px solid var(--border); }
+  section h2 { font-size:26px; margin-bottom:18px; }
+  section h3 { font-size:18px; margin:16px 0 8px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .card h4 { font-size:16px; margin-bottom:6px; color:var(--accent); }
+  .card p, li { color:var(--muted); font-size:15px; }
+  ul { padding-left:20px; }
+  .steps .num { color:var(--accent); font-weight:800; font-size:15px; }
+  .pricing { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .price { font-size:30px; font-weight:800; }
+  .price small { font-size:14px; color:var(--muted); font-weight:400; }
+  details { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 18px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:var(--muted); margin-top:8px; }
+  footer { border-top:1px solid var(--border); padding:26px 0 40px; color:var(--muted); font-size:14px; text-align:center; }
+  @media (max-width:720px) { .grid2,.grid3,.pricing,.frames { grid-template-columns:1fr; } .hero h1 { font-size:32px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap logo"><span class="mark" aria-hidden="true"></span> КАДР <span style="color:var(--muted);font-weight:400;">Kadr Studio</span></div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>От сценария до аниматика —<br>в одном окне</h1>
+    <p>Видоискатель с базами камер и линз, раскадровки из сценария, фотореализм с актёрами и локациями и печатные варианты кадров. На Windows и в браузере — без подписки.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#">Скачать для Windows</a>
+      <a class="btn btn-ghost" href="/">Попробовать в вебе</a>
+    </div>
+  </div>
+
+  <div class="screen" aria-hidden="true">
+    <div class="frames">
+      <div class="frame">Сценарий → кадры</div>
+      <div class="frame">Кадр с оптикой и сеткой</div>
+      <div class="frame">Фотореализм с актёрами</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Четыре программы — это было</h2>
+    <div class="grid2">
+      <div class="card"><h4>Кадр не сходится с подготовкой</h4><p>На площадке оказывается, что фокусное было выбрано наугад, а границы резкости никто не считал. «Кадр» считает ГРИП и гиперфокальную по вашим параметрам.</p></div>
+      <div class="card"><h4>Раскадровки живут отдельно от всего</h4><p>Рисунки — в одной папке, шотлист — в другой, аниматик — в монтажке. Здесь кадр сразу получает камеру, линзу, композицию и попадает в аниматик.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Как это работает</h2>
+    <div class="grid3 steps">
+      <div class="card"><span class="num">1</span><h4>Загрузите раскадровки</h4><p>Нарисованные от руки или сгенерированные из сценария нейросетью. К каждому кадру — оптика и метаданные.</p></div>
+      <div class="card"><span class="num">2</span><h4>Доведите до фотореализма</h4><p>Выберите нейросеть — OpenAI, DeepSeek, Gemini, Seedance, Kling или свою по base URL — и добавьте актёров и локации из библиотеки.</p></div>
+      <div class="card"><span class="num">3</span><h4>Соберите результат</h4><p>Аниматик с движением камеры и озвучкой, PDF-шотлист для печати, ZIP с кадрами или JPG.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Возможности</h2>
+    <div class="grid3">
+      <div class="card"><h4>ГРИП-калькулятор</h4><p>Гиперфокальная и границы резкости по фокусному, диафрагме и дистанции.</p></div>
+      <div class="card"><h4>Своя техника</h4><p>Камеры, линзы и адаптеры с именами — включая редкую оптику.</p></div>
+      <div class="card"><h4>Композиционные сетки</h4><p>Правило третей, золотой треугольник, перекрестие.</p></div>
+      <div class="card"><h4>Базы камер и линз</h4><p>ARRI, RED, Sony, Canon, Blackmagic и серии оптики со светосилой.</p></div>
+      <div class="card"><h4>Фреймлайны и адаптеры</h4><p>Вторичные соотношения, speedbooster и телеконвертеры, анаморфный squeeze.</p></div>
+      <div class="card"><h4>Проекты → сцены → кадры</h4><p>Номера с литерами «2A», перенумерация, drag-and-drop.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Цены</h2>
+    <div class="pricing">
+      <div class="card"><h4>Free</h4><p class="price">0 ₽ <small>навсегда</small></p><p>Всё ядро: видоискатель, проекты, базы, ГРИП, экспорт PDF/JPG/ZIP, раскадровки и фотореализм на своих AI-ключах.</p></div>
+      <div class="card"><h4>Pro</h4><p class="price">$29 <small>разовая лицензия</small></p><p>Аниматик без ограничений, очередь AI-задач, расширенные базы, приоритетные обновления. Без подписок.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Вопросы</h2>
+    <details><summary>Куда деваются мои кадры?</summary><p>На Windows всё хранится локально в «Документы\Kadr». В вебе — на вашем сервере. Телеметрии нет.</p></details>
+    <details><summary>Кто платит за нейросети?</summary><p>Вы напрямую своим провайдерам по своим ключам. «Кадр» не перепродаёт токены, на Windows ключи шифруются системным хранилищем.</p></details>
+    <details><summary>Можно ли импортировать существующие раскадровки?</summary><p>Да: загружайте JPG/PNG в галерею, каждый кадр получит свои метаданные.</p></details>
+    <details><summary>Нужен ли ffmpeg для аниматика?</summary><p>Нет: на Windows он входит в установщик, в вебе подхватывается автоматически.</p></details>
+  </section>
+
+  <section style="text-align:center; border-bottom:1px solid var(--border);">
+    <h2>Принесите на площадку готовый аниматик</h2>
+    <div class="cta" style="margin-top:20px;"><a class="btn btn-primary" href="#">Скачать для Windows</a></div>
+  </section>
+</div>
+
+<footer><div class="wrap">Кадр (Kadr Studio) · От сценария до аниматика — в одном окне · 2026</div></footer>
+</body>
+</html>
